@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FormularioResena } from "@/components/FormularioResena";
 import { GaleriaCafe } from "@/components/GaleriaCafe";
@@ -33,10 +34,10 @@ export function FichaCafe({ cafe }: { cafe: Cafe }) {
         <h2>Ficha técnica</h2>
         <dl className="ficha-tecnica">{ficha.map(([etiqueta, valor]) => <div key={etiqueta}><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}</dl>
       </section>
-      <section className="bloque-productor">
+      <section className="bloque-productor productor-con-foto"><Image src="/images/productores/persona.jpg" alt="Retrato de referencia en un cafetal" width={630} height={623} sizes="(max-width: 767px) 100vw, 45vw" /><div>
         <h2>Quienes lo cultivan</h2>
         <p>Pagamos a los productores el precio que piden. La historia de este lote está pendiente de confirmación.</p>
-        <Link className="boton-secundario" href="/porque-metamorphosis">Conocé nuestra historia</Link>
+        <Link className="boton-secundario" href="/porque-metamorphosis">Conocé nuestra historia</Link></div>
       </section>
       <section className="detalle-columnas resenas-ficha">
         <div><h2>Reseñas del café</h2><p>Este café aún no tiene reseñas publicadas.</p></div>

@@ -9,6 +9,7 @@ import "@/styles/base.css";
 import "@/styles/tienda.css";
 import "@/styles/compra.css";
 import "@/styles/merch.css";
+import "@/styles/historia.css";
 import { Cabecera } from "@/components/Cabecera";
 import { Pie } from "@/components/Pie";
 import { sitio } from "@/data/sitio";
