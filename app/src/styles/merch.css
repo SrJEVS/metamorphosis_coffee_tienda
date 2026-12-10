@@ -1,0 +1,8 @@
+.foto-merch { position: relative; overflow: hidden; aspect-ratio: 4/3; background: #ebdfd2; }
+.foto-merch img { object-fit: cover; }
+.galeria-merch .foto-merch { aspect-ratio: 4/5; }
+.sello-merch { position: absolute; top: 46%; left: 46%; width: 8%; aspect-ratio: .74; background: url("/brand/logo-sello-marfil.svg") center / contain no-repeat; }
+.foto-merch-tote-de-lona .sello-merch { top: 57%; left: 49%; }
+.foto-merch-gorra-de-lona .sello-merch { top: 45%; left: 47%; width: 6%; }
+.foto-merch-detalle img { scale: 1.55; }
+.foto-merch-detalle .sello-merch { scale: 1.55; }
