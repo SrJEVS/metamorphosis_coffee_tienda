@@ -1,0 +1,215 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: calc(var(--alto-cabecera) + 12px);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: 400 17px/1.47 var(--fuente-texto);
+}
+
+main { flex: 1; }
+img { display: block; max-inline-size: 100%; block-size: auto; }
+a { color: inherit; text-underline-offset: .25em; }
+button, input, textarea, select { font: inherit; }
+button { color: inherit; }
+button:not(:disabled) { cursor: pointer; }
+
+:where(button, a, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+::selection { color: var(--texto); background: var(--seleccion); }
+
+h1, h2, h3 {
+  margin-block: 0 .4em;
+  font: 400 1em/1.1 var(--fuente-titulo);
+}
+
+h1 { font-size: clamp(49px, 6.25vw, 90px); line-height: 1.04; }
+h2 { font-size: clamp(38px, 4vw, 56px); }
+h3 { font-size: clamp(28px, 2.5vw, 32px); }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+.contenedor {
+  width: min(calc(100% - 2 * var(--margen)), var(--ancho-contenido));
+  margin-inline: auto;
+}
+
+.retícula {
+  display: grid;
+  grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
+  gap: var(--calle);
+}
+
+.seccion { padding-block: var(--espacio-seccion); }
+.precio { font-size: 22px; line-height: 1.18; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.boton,
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--alto-control);
+  padding: 8px 16px;
+  border: 1px solid var(--principal);
+  border-radius: var(--radio-boton);
+  background: var(--principal);
+  color: var(--sobre-principal);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duracion-control) var(--curva-salida-suave);
+}
+
+.boton:hover { background: var(--principal-hover); }
+.boton-secundario { background: transparent; color: var(--texto); border-color: var(--contorno-control); }
+.boton-secundario:hover { background: var(--seleccion); }
+.boton:disabled, .boton-secundario:disabled { color: var(--texto-secundario); background: var(--seleccion); border-color: var(--divisor); }
+
+.boton-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--alto-control);
+  min-inline-size: var(--alto-control);
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+}
+
+.boton-icono:hover { background: var(--seleccion); }
+
+.solo-lectores,
+.saltar:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar:focus {
+  position: fixed;
+  z-index: 4;
+  inset: 8px auto auto 8px;
+  padding: 8px 16px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.cabecera {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  min-height: var(--alto-cabecera);
+  border-bottom: 1px solid var(--divisor);
+  background: var(--fondo);
+}
+
+.cabecera-interior {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: calc(var(--alto-cabecera) - 1px);
+}
+
+.cabecera-controles { display: flex; align-items: center; justify-self: end; }
+.boton-carrito { gap: 3px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.marca {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  width: 118px;
+  min-height: var(--alto-control);
+  --recurso-marca: url("/brand/logo-horizontal.svg");
+}
+
+.marca-imagen {
+  width: 100%;
+  height: 74px;
+  background: var(--recurso-marca) left center / contain no-repeat;
+}
+
+.icono-sol { display: none; }
+:root[data-tema="oscuro"] .marca { --recurso-marca: url("/brand/logo-horizontal-marfil.svg"); }
+:root[data-tema="oscuro"] .icono-luna { display: none; }
+:root[data-tema="oscuro"] .icono-sol { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) .marca { --recurso-marca: url("/brand/logo-horizontal-marfil.svg"); }
+  :root:not([data-tema]) .icono-luna { display: none; }
+  :root:not([data-tema]) .icono-sol { display: block; }
+}
+
+.enlaces-nav, .enlaces-pie { margin: 0; padding: 0; list-style: none; }
+.enlaces-nav { display: flex; gap: 20px; }
+
+.enlaces-nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--alto-control);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlaces-nav a:hover, .enlaces-nav a[aria-current] { text-decoration: underline 2px var(--premium); }
+.enlaces-pie a { display: inline-flex; align-items: center; min-height: var(--alto-control); }
+.menu-movil { display: none; }
+
+.panel-lateral {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(420px, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra-panel);
+}
+
+.panel-lateral::backdrop { background: var(--velo-panel); }
+.panel-encabezado { display: flex; align-items: center; justify-content: space-between; margin-block-end: 16px; }
+.panel-lateral .enlaces-nav { display: grid; gap: 3px; }
+.panel-lateral .enlaces-nav a { padding-inline: 12px; }
+.panel-lateral .enlaces-nav a[aria-current] { background: var(--seleccion); }
+.pie { padding-block: 32px; background: var(--seleccion); }
+.pie-interior { display: grid; grid-template-columns: 1fr 2fr; gap: var(--calle); }
+.enlaces-pie { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.presentacion { min-height: min(50vh, 500px); }
+
+@media (max-width: 1023px) {
+  .cabecera-interior { grid-template-columns: 1fr auto; }
+  .nav-escritorio { display: none; }
+  .menu-movil { display: block; }
+  .marca { width: 83px; }
+  .marca-imagen { height: 50px; }
+  .panel-lateral { width: 100%; }
+}
+
+@media (max-width: 767px) {
+  body { font-size: 16px; line-height: 1.5; }
+  .precio { font-size: 20px; line-height: 1.2; }
+  .pie-interior { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton, .boton-secundario { transition: none; }
+}

@@ -1,0 +1,108 @@
+/* Colores del sistema visual en docs/colores.json. */
+:root {
+  color-scheme: light;
+  --fondo: #F5F3E9;
+  --superficie: #FCFAF4;
+  --seleccion: #E8E9D7;
+  --texto: #26291C;
+  --texto-secundario: #565846;
+  --divisor: #CCC9B7;
+  --contorno-control: #7F806B;
+  --principal: #464B22;
+  --sobre-principal: #FFFCED;
+  --principal-hover: #343A1B;
+  --premium: #923128;
+  --fondo-premium: #F1DED6;
+  --secundario: #654536;
+  --foco: #755917;
+  --exito: #365745;
+  --fondo-exito: #E4EBE1;
+  --aviso: #6C4B1F;
+  --fondo-aviso: #F2E7CB;
+  --error: #A3352E;
+  --fondo-error: #F8E4E0;
+
+  --fuente-titulo: "Baskervville", "Baskerville", Georgia, serif;
+  --fuente-texto: "Source Sans 3", "Segoe UI", sans-serif;
+  --margen: 72px;
+  --calle: 24px;
+  --columnas: 12;
+  --ancho-contenido: 1296px;
+  --alto-cabecera: 96px;
+  --espacio-seccion: 96px;
+  --radio-boton: 3px;
+  --radio-tarjeta: 12px;
+  --alto-control: 44px;
+  --velo-panel: rgb(0 0 0 / 48%);
+  --sombra-panel: 0 12px 32px rgb(0 0 0 / 16%);
+  --curva-salida-suave: cubic-bezier(.22, 1, .36, 1);
+  --curva-entrada-salida: cubic-bezier(.4, 0, .2, 1);
+  --curva-salida-panel: cubic-bezier(.4, 0, 1, 1);
+  --duracion-control: 140ms;
+}
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #1B2017;
+  --superficie: #24291E;
+  --seleccion: #303823;
+  --texto: #F1EDE0;
+  --texto-secundario: #C4C7AE;
+  --divisor: #495240;
+  --contorno-control: #858E77;
+  --principal: #D8DBA6;
+  --sobre-principal: #252814;
+  --principal-hover: #EAECC3;
+  --premium: #F1A798;
+  --fondo-premium: #482D28;
+  --secundario: #C7A589;
+  --foco: #E2C56D;
+  --exito: #ADCBB0;
+  --fondo-exito: #26392D;
+  --aviso: #E8CA8C;
+  --fondo-aviso: #3D331E;
+  --error: #FFB5AB;
+  --fondo-error: #492A25;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) {
+    color-scheme: dark;
+    --fondo: #1B2017;
+    --superficie: #24291E;
+    --seleccion: #303823;
+    --texto: #F1EDE0;
+    --texto-secundario: #C4C7AE;
+    --divisor: #495240;
+    --contorno-control: #858E77;
+    --principal: #D8DBA6;
+    --sobre-principal: #252814;
+    --principal-hover: #EAECC3;
+    --premium: #F1A798;
+    --fondo-premium: #482D28;
+    --secundario: #C7A589;
+    --foco: #E2C56D;
+    --exito: #ADCBB0;
+    --fondo-exito: #26392D;
+    --aviso: #E8CA8C;
+    --fondo-aviso: #3D331E;
+    --error: #FFB5AB;
+    --fondo-error: #492A25;
+  }
+}
+
+@media (max-width: 1279px) {
+  :root { --margen: 48px; }
+}
+
+@media (max-width: 1023px) {
+  :root { --columnas: 8; --margen: 32px; --alto-cabecera: 72px; }
+}
+
+@media (max-width: 767px) {
+  :root { --columnas: 4; --calle: 16px; --margen: 24px; --espacio-seccion: 56px; }
+}
+
+@media (max-width: 359px) {
+  :root { --margen: 20px; }
+}
