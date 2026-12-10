@@ -25,3 +25,15 @@ Copiá `.env.example` a `.env.local` y configurá los canales oficiales. Reinici
 - La tienda coordina costos de envío, pagos y entregas recurrentes por WhatsApp. Los métodos de pago se muestran en el resumen.
 
 Revisá [los datos comerciales pendientes](../docs/PENDIENTES.md) antes de usar la tienda con clientes.
+
+## GitHub Pages
+
+El workflow publica una demostración estática al actualizar la rama `main`. En GitHub Pages, la fuente de publicación es **GitHub Actions**. La compilación toma la ruta base de Pages y publica `app/out`. Los canales comerciales quedan desactivados en esa demostración.
+
+Para comprobar la exportación en PowerShell desde `app`:
+
+```powershell
+$env:GITHUB_PAGES_EXPORT = '1'
+$env:PAGES_BASE_PATH = '/metamorphosis_coffee_tienda'
+npm run build
+```

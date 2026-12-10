@@ -1,5 +1,7 @@
 "use client";
 
+import { rutaPublica } from "@/services/ruta-publica";
+
 import Image from "next/image";
 import { EmpaqueCafe } from "./EmpaqueCafe";
 import { cafes } from "@/data/cafes";
@@ -13,7 +15,7 @@ export function LineaPedido({ linea, editable = false }: { linea: LineaCarrito; 
     <li className="linea-pedido">
       <div className="linea-foto">
         {cafe && <EmpaqueCafe cafe={cafe} miniatura />}
-        {linea.tipo === "merch" && <Image width={80} height={80} src={linea.foto} alt="" unoptimized />}
+        {linea.tipo === "merch" && <Image width={80} height={80} src={rutaPublica(linea.foto)} alt="" unoptimized />}
       </div>
       <div>
         <strong>{linea.nombre}</strong>

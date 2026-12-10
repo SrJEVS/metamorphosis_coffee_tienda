@@ -17,6 +17,9 @@ function instagramValido(valor: string) {
 }
 
 export function datosContacto() {
+  if (process.env.GITHUB_PAGES_EXPORT === "1") {
+    return { telefono: "", whatsapp: null, correo: "", instagram: "" };
+  }
   const telefono = process.env.WHATSAPP_NUMERO?.trim() ?? "";
   return {
     telefono,

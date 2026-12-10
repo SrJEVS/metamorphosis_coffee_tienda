@@ -1,3 +1,4 @@
+import { rutaPublica } from "@/services/ruta-publica";
 import { Resena } from "@/components/Resena";
 import { resenasPorCafe } from "@/data/resenas";
 import Image from "next/image";
@@ -37,7 +38,7 @@ export function FichaCafe({ cafe }: { cafe: Cafe }) {
         <h2>Ficha técnica</h2>
         <dl className="ficha-tecnica">{ficha.map(([etiqueta, valor]) => <div key={etiqueta}><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}</dl>
       </section>
-      <section className="bloque-productor productor-con-foto"><Image src="/images/productores/persona.jpg" alt="Retrato de referencia en un cafetal" width={630} height={623} sizes="(max-width: 767px) 100vw, 45vw" /><div>
+      <section className="bloque-productor productor-con-foto"><Image src={rutaPublica("/images/productores/persona.jpg")} alt="Retrato de referencia en un cafetal" width={630} height={623} sizes="(max-width: 767px) 100vw, 45vw" /><div>
         <h2>Quienes lo cultivan</h2>
         <p>Pagamos a los productores el precio que piden. La historia de este lote está pendiente de confirmación.</p>
         <Link className="boton-secundario" href="/porque-metamorphosis">Conocé nuestra historia</Link></div>

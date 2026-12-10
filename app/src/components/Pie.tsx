@@ -11,6 +11,7 @@ export function Pie() {
         <div>
           <Marca />
           <p>Café de especialidad de Costa Rica.</p>
+          {process.env.GITHUB_PAGES_EXPORT === "1" && <p>Demostración de portafolio con datos de muestra.</p>}
         </div>
         <nav aria-label="Navegación de pie de página">
           <ul className="enlaces-pie">

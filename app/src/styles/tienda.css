@@ -29,7 +29,7 @@ figure { margin: 0; }
 .empaque > img { width: 100%; height: auto; }
 .foto-producto .empaque { aspect-ratio: 1; }
 .empaque-etiqueta { position: absolute; top: 49%; left: 30.8%; width: 32%; min-height: 27%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 1.25cqi 1cqi 0.7cqi; border: max(1px,.4cqi) solid var(--acento-lote); background: #f8f2e7; color: #26291c; text-align: center; line-height: 1.1; }
-.empaque-sello { width: 36%; aspect-ratio: .72; background: url("/brand/logo-sello.svg") center / contain no-repeat; }
+.empaque-sello { width: 36%; aspect-ratio: .72; background: url("../../public/brand/logo-sello.svg") center / contain no-repeat; }
 .empaque-etiqueta strong { font: 600 clamp(4px, 2.1cqi, 17px)/1.15 var(--fuente-titulo); }
 .empaque-notas { font-size: clamp(3px, 1.45cqi, 12px); }
 .empaque-linea { display: flex; justify-content: space-between; width: 100%; padding-top: 0.7cqi; border-top: 1px solid var(--acento-lote); color: var(--acento-lote); font-size: clamp(3px, 1.25cqi, 10px); font-weight: 600; text-transform: uppercase; }

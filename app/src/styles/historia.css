@@ -8,10 +8,10 @@
 .proceso img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 8px; }
 .proceso h3 { font-size: clamp(22px, 2.2vw, 32px); }
 .historia-sello { display: grid; grid-template-columns: minmax(90px, .48fr) minmax(0,1fr); align-items: center; gap: var(--calle); padding: clamp(24px, 5vw, 64px); background: var(--seleccion); }
-.imagen-sello { display: block; justify-self: center; width: clamp(95px, 15vw, 185px); aspect-ratio: .73; background: url("/brand/logo-sello.svg") center / contain no-repeat; }
-:root[data-tema="oscuro"] .imagen-sello { background-image: url("/brand/logo-sello-marfil.svg"); }
+.imagen-sello { display: block; justify-self: center; width: clamp(95px, 15vw, 185px); aspect-ratio: .73; background: url("../../public/brand/logo-sello.svg") center / contain no-repeat; }
+:root[data-tema="oscuro"] .imagen-sello { background-image: url("../../public/brand/logo-sello-marfil.svg"); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tema]) .imagen-sello { background-image: url("/brand/logo-sello-marfil.svg"); }
+  :root:not([data-tema]) .imagen-sello { background-image: url("../../public/brand/logo-sello-marfil.svg"); }
 }
 
 .contacto-columnas { margin-top: 28px; }

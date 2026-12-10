@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { sitio } from "@/data/sitio";
 
 export function Navegacion({ alNavegar }: { alNavegar?: () => void }) {
-  const rutaActual = usePathname();
+  const rutaActual = usePathname().replace(/\/$/, "") || "/";
 
   return (
     <ul className="enlaces-nav">

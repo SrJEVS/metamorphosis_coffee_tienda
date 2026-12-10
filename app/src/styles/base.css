@@ -135,7 +135,7 @@ p:last-child { margin-bottom: 0; }
   justify-self: start;
   width: 118px;
   min-height: var(--alto-control);
-  --recurso-marca: url("/brand/logo-horizontal.svg");
+  --recurso-marca: url("../../public/brand/logo-horizontal.svg");
 }
 
 .marca-imagen {
@@ -145,12 +145,12 @@ p:last-child { margin-bottom: 0; }
 }
 
 .icono-sol { display: none; }
-:root[data-tema="oscuro"] .marca { --recurso-marca: url("/brand/logo-horizontal-marfil.svg"); }
+:root[data-tema="oscuro"] .marca { --recurso-marca: url("../../public/brand/logo-horizontal-marfil.svg"); }
 :root[data-tema="oscuro"] .icono-luna { display: none; }
 :root[data-tema="oscuro"] .icono-sol { display: block; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tema]) .marca { --recurso-marca: url("/brand/logo-horizontal-marfil.svg"); }
+  :root:not([data-tema]) .marca { --recurso-marca: url("../../public/brand/logo-horizontal-marfil.svg"); }
   :root:not([data-tema]) .icono-luna { display: none; }
   :root:not([data-tema]) .icono-sol { display: block; }
 }
