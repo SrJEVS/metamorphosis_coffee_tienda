@@ -20,9 +20,9 @@ La interfaz tiene tema claro y oscuro, navegación para móvil y animaciones con
 | --- | --- |
 | Aplicación y rutas | Next.js 16.5.1 con App Router |
 | Interfaz | React y React DOM 19.3.1 |
-| Lenguaje | TypeScript 5.9 |
+| Lenguaje | TypeScript 5.9.3 |
 | Estilos | CSS propio y variables en `tokens.css` |
-| Animación | GSAP 3.13 |
+| Animación | GSAP 3.15.1 |
 | Tipografía | Baskervville y Source Sans 3, servidas localmente mediante Fontsource |
 | Estado persistente | `localStorage` del navegador |
 | Pruebas | Ejecutor integrado de Node.js (`node --test`) |
