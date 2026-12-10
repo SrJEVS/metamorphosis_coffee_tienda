@@ -5,7 +5,8 @@ import { HeroMovimiento } from "@/components/HeroMovimiento";
 import { Resena } from "@/components/Resena";
 import { TarjetaCafe } from "@/components/TarjetaCafe";
 import { cafes } from "@/data/cafes";
-import { inicio, resenasGenerales } from "@/data/inicio";
+import { inicio } from "@/data/inicio";
+import { resenasGenerales } from "@/data/resenas";
 import { sitio } from "@/data/sitio";
 
 export function Inicio() {

@@ -1,3 +1,5 @@
+import { Resena } from "@/components/Resena";
+import { resenasPorCafe } from "@/data/resenas";
 import Image from "next/image";
 import Link from "next/link";
 import { FormularioResena } from "@/components/FormularioResena";
@@ -7,6 +9,7 @@ import { pesoCafe, type Cafe } from "@/data/cafes";
 import { colones } from "@/services/precios";
 
 export function FichaCafe({ cafe }: { cafe: Cafe }) {
+  const resenas = resenasPorCafe[cafe.id];
   const porConfirmar = "Por confirmar";
   const ficha = [
     ["Variedad", cafe.variedad], ["Proceso", cafe.proceso], ["Región", cafe.region],
@@ -40,7 +43,10 @@ export function FichaCafe({ cafe }: { cafe: Cafe }) {
         <Link className="boton-secundario" href="/porque-metamorphosis">Conocé nuestra historia</Link></div>
       </section>
       <section className="detalle-columnas resenas-ficha">
-        <div><h2>Reseñas del café</h2><p>Este café aún no tiene reseñas publicadas.</p></div>
+        <div>
+          <h2>Reseñas del café</h2>
+          {resenas?.length ? resenas.map(resena => <Resena key={resena.texto} {...resena} />) : <p>Este café aún no tiene reseñas publicadas.</p>}
+        </div>
         <FormularioResena producto={cafe.id} />
       </section>
     </div>

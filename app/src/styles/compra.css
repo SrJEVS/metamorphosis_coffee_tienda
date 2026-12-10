@@ -22,9 +22,7 @@ legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
 .galeria-cafe { display: grid; place-items: center; aspect-ratio: 1; }
 .galeria-cafe .empaque { width: 100%; }
 .galeria-controles { margin-block-start: 12px; }
-.reverso-empaque { width: min(65%, 360px); padding: 18px; background: #f8f2e7; color: #26291c; border: 1px solid #654536; }
-.reverso-empaque dl { display: grid; grid-template-columns: 1fr 1fr; }
-.reverso-empaque dd, .ficha-tecnica dd { margin: 0; }
+.ficha-tecnica dd { margin: 0; }
 .ficha-tecnica { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px 24px; }
 .ficha-tecnica > div { padding: 8px 0; border-top: 1px solid var(--divisor); }
 .ficha-tecnica dt { font-weight: 600; }
@@ -56,7 +54,8 @@ legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
 body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 767px) {
   .detalle-columnas { grid-template-columns: 1fr; }
-  .ficha-tecnica { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ficha-tecnica dd { margin: 0; }
+.ficha-tecnica { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .filtros-escritorio { display: none; }
   .filtros-movil { display: inline-flex; }
 }

@@ -20,9 +20,3 @@ export const inicio = {
     alt: "Taza de café de filtro servida sobre una mesa de madera",
   },
 } as const;
-
-export const resenasGenerales = [
-  { nombre: "Reseña de muestra", texto: "Un café que dan ganas de volver a preparar.", estrellas: 5 },
-  { nombre: "Reseña de muestra", texto: "Me gustó poder elegir cómo recibirlo.", estrellas: 5 },
-  { nombre: "Reseña de muestra", texto: "Las notas de cata ayudan a elegir.", estrellas: 5 },
-];

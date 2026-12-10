@@ -14,6 +14,7 @@ export type Cafe = {
   productor?: string;
   fechaTueste?: string;
   foto?: string;
+  fotoReverso?: string;
 };
 
 // Catálogo de muestra tomado de las pantallas del proyecto.
