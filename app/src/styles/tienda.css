@@ -1,0 +1,59 @@
+figure { margin: 0; }
+.hero { display: grid; grid-template-columns: 52fr 48fr; min-height: max(540px, calc(100svh - var(--alto-cabecera))); }
+.hero-texto { align-self: center; padding: 56px clamp(24px, 4vw, 72px) 56px max(var(--margen), calc((100vw - var(--ancho-contenido)) / 2)); }
+.hero-texto h1 { letter-spacing: -.038em; margin-bottom: .23em; }
+.hero-texto p { margin-bottom: 24px; }
+.hero-foto { display: flex; flex-direction: column; min-width: 0; }
+.hero-encuadre { position: relative; flex: 1; overflow: hidden; min-height: 350px; }
+.hero-encuadre img { object-fit: cover; object-position: center 56%; }
+.hero-foto figcaption { min-height: 42px; display: flex; align-items: center; justify-content: space-between; padding-inline: 24px; font-size: 13px; border-bottom: 1px solid var(--divisor); }
+.boton svg, .boton-secundario svg { width: 18px; height: 18px; }
+.inicio-secciones { display: grid; gap: var(--espacio-seccion); }
+.titulo-acciones { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
+.titulo-acciones h2 { margin-bottom: 6px; }
+.cuadricula-productos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--calle); }
+.tarjeta-producto { min-width: 0; padding: 12px; border: 1px solid var(--divisor); border-radius: var(--radio-tarjeta); background: var(--superficie); }
+.foto-producto { display: block; overflow: hidden; border-radius: 5px; background: #f7efe9; text-decoration: none; }
+.tarjeta-cuerpo { display: grid; gap: 8px; padding: 12px 4px 4px; }
+.tarjeta-cuerpo h3, .tarjeta-cuerpo p { margin: 0; }
+.tarjeta-cuerpo h3 a { text-decoration: none; }
+.tarjeta-cuerpo h3 a:hover { text-decoration: underline; }
+.tarjeta-cuerpo p { color: var(--texto-secundario); }
+.tarjeta-precio { display: flex; align-items: center; justify-content: space-between; }
+.etiquetas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.etiqueta { display: inline-block; padding: 2px 8px; border-radius: 3px; background: var(--seleccion); }
+.etiqueta-premium { background: var(--fondo-premium); color: var(--premium); }
+.texto-premium { color: var(--premium); }
+
+.empaque { position: relative; width: 75%; height: 100%; margin-inline: auto; container-type: inline-size; }
+.empaque > img { width: 100%; height: auto; }
+.foto-producto .empaque { aspect-ratio: 1; }
+.empaque-etiqueta { position: absolute; top: 49%; left: 30.8%; width: 32%; min-height: 27%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 1.25cqi 1cqi 0.7cqi; border: max(1px,.4cqi) solid var(--acento-lote); background: #f8f2e7; color: #26291c; text-align: center; line-height: 1.1; }
+.empaque-sello { width: 36%; aspect-ratio: .72; background: url("/brand/logo-sello.svg") center / contain no-repeat; }
+.empaque-etiqueta strong { font: 600 clamp(4px, 2.1cqi, 17px)/1.15 var(--fuente-titulo); }
+.empaque-notas { font-size: clamp(3px, 1.45cqi, 12px); }
+.empaque-linea { display: flex; justify-content: space-between; width: 100%; padding-top: 0.7cqi; border-top: 1px solid var(--acento-lote); color: var(--acento-lote); font-size: clamp(3px, 1.25cqi, 10px); font-weight: 600; text-transform: uppercase; }
+
+.bloque-editorial { display: grid; grid-template-columns: 1fr 1fr; background: var(--seleccion); align-items: center; }
+.bloque-editorial > img { width: 100%; height: 100%; min-height: 290px; aspect-ratio: 3/2; object-fit: cover; }
+.bloque-editorial > div { padding: clamp(24px, 4vw, 64px); }
+.bloque-invertido { background: var(--superficie); }
+.resenas { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--calle); }
+.resena { padding-block: 12px; border-top: 1px solid var(--divisor); }
+.resena blockquote { margin: 8px 0; }
+.resena figcaption, .texto-secundario { color: var(--texto-secundario); }
+.estrellas { display: inline-flex; gap: 3px; color: var(--foco); }
+
+@media (max-width: 1023px) {
+  .hero { grid-template-columns: 1fr; min-height: unset; }
+  .hero-texto { padding: 36px var(--margen) 40px; }
+  .hero-encuadre { aspect-ratio: 5/4; }
+}
+
+@media (max-width: 767px) {
+  .hero-encuadre { min-height: 0; aspect-ratio: 1.12; }
+  .hero-foto figcaption { padding-inline: var(--margen); }
+  .titulo-acciones { flex-wrap: wrap; }
+  .cuadricula-productos, .bloque-editorial, .resenas { grid-template-columns: 1fr; }
+  .bloque-editorial > img { min-height: 0; }
+}

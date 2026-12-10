@@ -6,6 +6,7 @@ import "@fontsource/source-sans-3/latin-400.css";
 import "@fontsource/source-sans-3/latin-600.css";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
+import "@/styles/tienda.css";
 import { Cabecera } from "@/components/Cabecera";
 import { Pie } from "@/components/Pie";
 import { sitio } from "@/data/sitio";

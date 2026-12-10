@@ -1,10 +1,5 @@
-import { sitio } from "@/data/sitio";
+import { Inicio } from "@/screens/inicio/Inicio";
 
-export default function Inicio() {
-  return (
-    <section className="contenedor seccion presentacion">
-      <h1>{sitio.inicio.titulo}<br /><em>{sitio.inicio.tituloCursiva}</em></h1>
-      <p>{sitio.descripcion}</p>
-    </section>
-  );
+export default function PaginaInicio() {
+  return <Inicio />;
 }
