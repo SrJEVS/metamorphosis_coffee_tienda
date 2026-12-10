@@ -1,0 +1,30 @@
+{
+  "logo-horizontal.svg": {
+    "archivo": "app/public/brand/logo-horizontal.svg",
+    "uso": "Fondos claros y uniformes",
+    "composicion": "horizontal",
+    "fondo": "transparente",
+    "origen": "Vectorización del JPEG original, letras convertidas a curvas"
+  },
+  "logo-horizontal-marfil.svg": {
+    "archivo": "app/public/brand/logo-horizontal-marfil.svg",
+    "uso": "Fondos oscuros o fotografías",
+    "composicion": "horizontal",
+    "fondo": "#FCFAF4",
+    "origen": "Vectorización del JPEG original, letras convertidas a curvas"
+  },
+  "logo-sello.svg": {
+    "archivo": "app/public/brand/logo-sello.svg",
+    "uso": "Fondos claros y uniformes",
+    "composicion": "sello",
+    "fondo": "transparente",
+    "origen": "Vectorización del JPEG original, letras convertidas a curvas"
+  },
+  "logo-sello-marfil.svg": {
+    "archivo": "app/public/brand/logo-sello-marfil.svg",
+    "uso": "Fondos oscuros o fotografías",
+    "composicion": "sello",
+    "fondo": "#FCFAF4",
+    "origen": "Vectorización del JPEG original, letras convertidas a curvas"
+  }
+}
