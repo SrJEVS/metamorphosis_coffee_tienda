@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Icono } from "./Icono";
+import { Carrito } from "@/screens/carrito/Carrito";
 import { Marca } from "./Marca";
 import { MenuMovil } from "./MenuMovil";
 import { Navegacion } from "./Navegacion";
@@ -15,9 +14,7 @@ export function Cabecera() {
         </nav>
         <div className="cabecera-controles">
           <SelectorTema />
-          <Link href="/pedido" className="boton-icono boton-carrito" aria-label="Ver carrito, 0 productos">
-            <Icono nombre="bolsa" /><span aria-hidden="true">0</span>
-          </Link>
+          <Carrito />
           <MenuMovil />
         </div>
       </div>
