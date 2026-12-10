@@ -1,3 +1,4 @@
+import { SelloMovimiento } from "@/components/SelloMovimiento";
 import Image from "next/image";
 import { historia } from "@/data/historia";
 
@@ -32,7 +33,7 @@ export function Historia() {
         </ol>
       </section>
       <section className="historia-sello">
-        <span className="imagen-sello" aria-hidden="true" />
+        <SelloMovimiento />
         <div><h2>{historia.mariposa.titulo}</h2><p>{historia.mariposa.descripcion}</p></div>
       </section>
     </article>

@@ -1,0 +1,43 @@
+.control-movimiento { margin-inline-end: -8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-lateral {
+    translate: 100% 0;
+    opacity: .6;
+    transition:
+      translate 200ms var(--curva-salida-panel),
+      opacity 200ms var(--curva-salida-panel),
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  .panel-lateral[open] {
+    translate: 0 0;
+    opacity: 1;
+    transition:
+      translate 280ms var(--curva-salida-suave),
+      opacity 280ms var(--curva-salida-suave),
+      display 280ms allow-discrete,
+      overlay 280ms allow-discrete;
+  }
+
+  @starting-style {
+    .panel-lateral[open] { translate: 100% 0; opacity: .6; }
+  }
+
+  .foto-producto :is(.empaque,.foto-merch) {
+    transition: scale 200ms var(--curva-salida-suave);
+  }
+
+  @media (hover: hover) {
+    a.foto-producto:hover :is(.empaque,.foto-merch) { scale: 1.02; }
+  }
+
+  .opcion, .boton-icono {
+    transition: background-color var(--duracion-control) var(--curva-salida-suave);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control-movimiento { display: none; }
+}

@@ -10,6 +10,8 @@ import "@/styles/tienda.css";
 import "@/styles/compra.css";
 import "@/styles/merch.css";
 import "@/styles/historia.css";
+import "@/styles/movimiento.css";
+import { MovimientoRuta } from "@/components/MovimientoRuta";
 import { Cabecera } from "@/components/Cabecera";
 import { Pie } from "@/components/Pie";
 import { sitio } from "@/data/sitio";
@@ -33,6 +35,7 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
       <body>
         <a className="saltar" href="#contenido">Saltar al contenido</a>
         <Cabecera />
+        <MovimientoRuta />
         <main id="contenido" tabIndex={-1}>{children}</main>
         <Pie />
       </body>
