@@ -1,5 +1,3 @@
-.control-movimiento { margin-inline-end: -8px; }
-
 @media (prefers-reduced-motion: no-preference) {
   .panel-lateral {
     translate: 100% 0;
@@ -36,8 +34,4 @@
   .opcion, .boton-icono {
     transition: background-color var(--duracion-control) var(--curva-salida-suave);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .control-movimiento { display: none; }
 }

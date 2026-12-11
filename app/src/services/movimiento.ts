@@ -6,6 +6,5 @@ export async function cargarMovimiento() {
   return {
     gsap,
     suave: CustomEase.create("metamorphosis-salida", ".22,1,.36,1"),
-    oscilacion: CustomEase.create("metamorphosis-oscilacion", ".4,0,.2,1"),
   };
 }
