@@ -2,7 +2,6 @@ import { rutaPublica } from "@/services/ruta-publica";
 import Image from "next/image";
 import Link from "next/link";
 import { Icono } from "@/components/Icono";
-import { HeroMovimiento } from "@/components/HeroMovimiento";
 import { Resena } from "@/components/Resena";
 import { TarjetaCafe } from "@/components/TarjetaCafe";
 import { cafes } from "@/data/cafes";
@@ -14,14 +13,12 @@ export function Inicio() {
   return (
     <>
       <section className="hero" aria-labelledby="titulo-inicio">
-        <div className="hero-texto">
+        <Image className="hero-foto" src={rutaPublica(inicio.foto)} alt={inicio.fotoAlt} fill preload sizes="100vw" />
+        <div className="contenedor hero-texto">
           <h1 id="titulo-inicio">{sitio.inicio.titulo}<br /><em>{sitio.inicio.tituloCursiva}</em></h1>
           <p>{inicio.marca}<br />{inicio.mensaje}</p>
           <Link href="/cafes" className="boton">{sitio.inicio.accion}<Icono nombre="flecha" /></Link>
         </div>
-        <HeroMovimiento pie={inicio.fotoPie}>
-          <Image src={rutaPublica(inicio.foto)} alt={inicio.fotoAlt} fill preload sizes="(max-width: 1023px) 100vw, 48vw" />
-        </HeroMovimiento>
       </section>
       <div className="contenedor seccion inicio-secciones">
         <section aria-labelledby="cafes-destacados">

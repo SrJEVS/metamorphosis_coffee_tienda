@@ -3,7 +3,6 @@ export const inicio = {
   mensaje: "Pagamos a quienes lo cultivan el precio que piden.",
   foto: "/images/fincas/cosecha.jpg",
   fotoAlt: "Una mano sostiene cerezas maduras entre hojas del cafetal",
-  fotoPie: "Cerezas de café",
   destacados: ["almirante-rojo", "cafe-de-la-casa"],
   comercio: {
     titulo: "El precio empieza en la finca.",
