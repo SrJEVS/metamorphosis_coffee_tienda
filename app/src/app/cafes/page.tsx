@@ -13,7 +13,7 @@ export default function PaginaCafes() {
       <p>{metadata.description}</p>
       <Catalogo />
       <section id="entregas" className="bloque-productor">
-        <h2>Entregas recurrentes</h2>
+        <h2 data-revelar="entregas">Entregas recurrentes</h2>
         <p>Elegí una frecuencia semanal, quincenal o mensual desde la ficha de tu café. Coordinamos los detalles por WhatsApp.</p>
       </section>
     </div>

@@ -23,7 +23,7 @@ export function Inicio() {
       <div className="contenedor seccion inicio-secciones">
         <section aria-labelledby="cafes-destacados">
           <div className="titulo-acciones">
-            <div><h2 id="cafes-destacados">Cafés destacados</h2><p>Cafés de especialidad en bolsas de 250 g.</p></div>
+            <div><h2 id="cafes-destacados" data-revelar="destacados">Cafés destacados</h2><p>Cafés de especialidad en bolsas de 250 g.</p></div>
             <Link href="/cafes" className="boton-secundario">Ver todos los cafés <Icono nombre="flecha" /></Link>
           </div>
           <div className="cuadricula-productos">
@@ -35,14 +35,14 @@ export function Inicio() {
         </section>
         <section className="bloque-editorial">
           <Image src={rutaPublica(inicio.comercio.foto)} alt={inicio.comercio.alt} width={640} height={625} sizes="(max-width: 767px) 100vw, 50vw" />
-          <div><h2>{inicio.comercio.titulo}</h2><p>{inicio.comercio.texto}</p><Link href="/porque-metamorphosis" className="boton">{inicio.comercio.accion}</Link></div>
+          <div><h2 data-revelar="comercio">{inicio.comercio.titulo}</h2><p>{inicio.comercio.texto}</p><Link href="/porque-metamorphosis" className="boton">{inicio.comercio.accion}</Link></div>
         </section>
         <section className="bloque-editorial bloque-invertido">
-          <div><h2>{inicio.recurrencia.titulo}</h2><p>{inicio.recurrencia.texto}</p><Link href="/cafes#entregas" className="boton-secundario">{inicio.recurrencia.accion} <Icono nombre="flecha" /></Link></div>
+          <div><h2 data-revelar="recurrencia">{inicio.recurrencia.titulo}</h2><p>{inicio.recurrencia.texto}</p><Link href="/cafes#entregas" className="boton-secundario">{inicio.recurrencia.accion} <Icono nombre="flecha" /></Link></div>
           <Image src={rutaPublica(inicio.recurrencia.foto)} alt={inicio.recurrencia.alt} width={631} height={622} sizes="(max-width: 767px) 100vw, 50vw" />
         </section>
         <section aria-labelledby="resenas-inicio">
-          <h2 id="resenas-inicio">Reseñas</h2>
+          <h2 id="resenas-inicio" data-revelar="resenas">Reseñas</h2>
           <div className="resenas">{resenasGenerales.map(resena => <Resena key={resena.texto} {...resena} />)}</div>
         </section>
       </div>
