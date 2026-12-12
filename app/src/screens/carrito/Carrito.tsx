@@ -6,6 +6,7 @@ import { Icono } from "@/components/Icono";
 import { LineaPedido } from "@/components/LineaPedido";
 import { useCarrito } from "@/services/carrito-local";
 import { subtotal } from "@/services/carrito";
+import { cerrarAlClickFuera } from "@/services/dialogo";
 import { colones } from "@/services/precios";
 
 export function Carrito() {
@@ -34,7 +35,7 @@ export function Carrito() {
       <button ref={boton} type="button" className="boton-icono boton-carrito" aria-label={`Ver carrito, ${cantidad} productos`} aria-haspopup="dialog" aria-controls="carrito-tienda" onClick={() => dialogo.current?.showModal()}>
         <Icono nombre="bolsa" /><span aria-hidden="true">{cantidad}</span>
       </button>
-      <dialog id="carrito-tienda" ref={dialogo} className="panel-lateral carrito-panel" aria-labelledby="carrito-titulo" onClose={() => {
+      <dialog id="carrito-tienda" ref={dialogo} className="panel-lateral panel-descartable carrito-panel" closedby="any" aria-labelledby="carrito-titulo" onClick={cerrarAlClickFuera} onClose={() => {
         setAgregado(0);
         (vuelta.current?.isConnected ? vuelta.current : boton.current)?.focus();
         vuelta.current = null;
