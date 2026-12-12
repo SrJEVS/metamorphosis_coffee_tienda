@@ -19,9 +19,11 @@ export function Merch() {
         const deslizable = productos.length > 1;
         return (
           <section id={id} key={id} className="grupo-catalogo merch-grupo" aria-labelledby={`titulo-${id}`}>
-            <h2 id={`titulo-${id}`} data-revelar={id}>{nombre}</h2>
-            {deslizable && <p className="guia-carrusel">Deslizá hacia la izquierda para ver más productos.</p>}
-            <div className={deslizable ? "cuadricula-productos carrusel-productos" : "cuadricula-productos"}>
+            <div data-revelar={id}>
+              <h2 id={`titulo-${id}`}>{nombre}</h2>
+              {deslizable && <p className="guia-carrusel">Deslizá hacia la izquierda para ver más productos.</p>}
+            </div>
+            <div data-revelar={`tarjetas-${id}`} className={deslizable ? "cuadricula-productos carrusel-productos" : "cuadricula-productos"}>
               {productos.map(articulo => <TarjetaMerch key={articulo.id} articulo={articulo} />)}
             </div>
           </section>

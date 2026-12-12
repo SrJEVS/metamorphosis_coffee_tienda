@@ -30,12 +30,12 @@ export function Pedido({ telefono }: { telefono: string }) {
       <p>Revisá los detalles antes de abrir WhatsApp.</p>
       {lineas.length ? (
         <div className="detalle-columnas pedido-columnas">
-          <section className="resumen-pedido" aria-labelledby="resumen-titulo">
+          <section className="resumen-pedido" aria-labelledby="resumen-titulo" data-revelar="resumen-pedido">
             <h2 id="resumen-titulo">Resumen</h2>
             <ul>{lineas.map(linea => <LineaPedido key={linea.clave} linea={linea} />)}</ul>
             <p><strong>Subtotal</strong><strong className="precio">{colones(subtotal(lineas))}</strong></p>
           </section>
-          <section className="entrega-pedido" aria-labelledby="entrega-titulo">
+          <section className="entrega-pedido" aria-labelledby="entrega-titulo" data-revelar="entrega-pedido">
             <h2 id="entrega-titulo">Entrega y pago</h2>
             <p>Envíos solo dentro de Costa Rica. Coordiná el costo de envío y el pago por WhatsApp.</p>
             <fieldset>

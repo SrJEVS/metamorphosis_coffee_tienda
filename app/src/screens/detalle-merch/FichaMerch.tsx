@@ -25,7 +25,7 @@ export function FichaMerch({ articulo }: { articulo: Articulo }) {
             <button type="button" className="boton-secundario" aria-pressed={detalle} onClick={() => setDetalle(true)}>Detalle</button>
           </div>
         </div>
-        <section className="detalle-compra">
+        <section className="detalle-compra" data-revelar="opciones-merch">
           <h1 className="titulo-pagina">{articulo.nombre}</h1>
           <p><strong className="precio">{colones(articulo.precio)}</strong></p>
           <p>{articulo.detalle}</p>
