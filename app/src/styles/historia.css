@@ -23,6 +23,26 @@
 .preguntas details:last-child { border-block-end: 1px solid var(--divisor); }
 .preguntas summary { padding: 10px 3px; min-height: var(--alto-control); font-weight: 600; cursor: pointer; }
 .preguntas details p { padding: 0 12px 14px 18px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and selector(details::details-content) {
+    .preguntas details::details-content {
+      --duracion-respuesta: 450ms;
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--duracion-respuesta) ease,
+        content-visibility var(--duracion-respuesta) allow-discrete;
+    }
+
+    .preguntas details[open]::details-content {
+      --duracion-respuesta: 350ms;
+      block-size: auto;
+    }
+  }
+}
+
 .productor-con-foto { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); background: var(--seleccion); padding: 0; }
 .productor-con-foto img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
 .productor-con-foto > div { padding: clamp(20px,4vw,48px); }
