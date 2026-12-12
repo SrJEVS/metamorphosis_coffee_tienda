@@ -59,7 +59,7 @@ export function Catalogo() {
             <h2>{linea}</h2>
             <p>{linea === "Regular" ? "Café para todos los días." : "Cafés de temporada y lotes limitados."}</p>
             {lotes.length > 1 && <p className="guia-carrusel">Deslizá hacia la izquierda para ver más cafés.</p>}
-            <div className={lotes.length > 1 ? "cuadricula-productos carrusel-cafes" : "cuadricula-productos"}>
+            <div className={lotes.length > 1 ? "cuadricula-productos carrusel-productos" : "cuadricula-productos"}>
               {lotes.map(cafe => <TarjetaCafe key={cafe.id} cafe={cafe} accion={<AgregarCafe cafe={cafe} />} />)}
             </div>
           </section>

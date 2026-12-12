@@ -72,7 +72,7 @@ figure { margin: 0; }
   .titulo-acciones { flex-wrap: wrap; }
   .cuadricula-productos, .bloque-editorial, .resenas { grid-template-columns: 1fr; }
   .guia-carrusel { display: block; color: var(--texto-secundario); font-size: .875rem; }
-  .carrusel-cafes {
+  .carrusel-productos {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: calc(100% - 3rem);
@@ -83,6 +83,6 @@ figure { margin: 0; }
     scroll-padding-inline: var(--margen);
     overscroll-behavior-x: contain;
   }
-  .carrusel-cafes > * { scroll-snap-align: start; }
+  .carrusel-productos > * { scroll-snap-align: start; }
   .bloque-editorial > img { min-height: 0; }
 }
