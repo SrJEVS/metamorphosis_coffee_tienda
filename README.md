@@ -10,9 +10,9 @@ El catálogo reúne cuatro cafés de muestra en las líneas Regular y Premium. C
 
 El carrito conserva las selecciones en este navegador. En **Tu pedido** se revisan las cantidades y el subtotal, se elige SINPE Móvil, transferencia o efectivo, y se prepara un mensaje para WhatsApp. La persona compradora debe enviarlo desde la conversación; el envío, el pago y las entregas recurrentes se coordinan manualmente. También se puede copiar el resumen.
 
-La interfaz tiene tema claro y oscuro, navegación para móvil y animaciones con GSAP que respetan la preferencia de movimiento reducido. El formulario de contacto prepara un correo con `mailto:` cuando existe un correo configurado; las reseñas nuevas se guardan como borradores en el navegador.
+La interfaz tiene tema claro y oscuro y navegación para móvil. Los títulos de sección aparecen con un movimiento suave la primera vez que entran en pantalla y respetan la preferencia de movimiento reducido. El formulario de contacto prepara un correo con `mailto:` cuando existe un correo configurado; las reseñas nuevas se guardan como borradores en el navegador.
 
-**Estado actual:** demostración de portafolio con datos e imágenes de muestra. No hay base de datos, cuentas de usuario, cobro en línea ni gestión automática de inventario o suscripciones. Las reseñas no se publican de forma centralizada. En la exportación de GitHub Pages, WhatsApp, correo e Instagram están desactivados deliberadamente, aunque se definan sus variables de entorno.
+**Estado actual:** demostración de portafolio con datos e imágenes de muestra. No hay base de datos, cuentas de usuario, cobro en línea ni gestión automática de inventario o suscripciones. Las reseñas no se publican de forma centralizada. En la exportación de GitHub Pages, WhatsApp y correo están desactivados deliberadamente.
 
 ## Stack técnico
 
@@ -22,7 +22,7 @@ La interfaz tiene tema claro y oscuro, navegación para móvil y animaciones con
 | Interfaz | React y React DOM 19.3.1 |
 | Lenguaje | TypeScript 5.9.3 |
 | Estilos | CSS propio y variables en `tokens.css` |
-| Animación | GSAP 3.15.1 |
+| Animación | CSS, Web Animations API e Intersection Observer |
 | Tipografía | Baskervville y Source Sans 3, servidas localmente mediante Fontsource |
 | Estado persistente | `localStorage` del navegador |
 | Pruebas | Ejecutor integrado de Node.js (`node --test`) |
@@ -50,6 +50,7 @@ Copy-Item .env.example .env.local
 | `WHATSAPP_NUMERO` | Número oficial de Costa Rica con prefijo `506`, sin `+`, espacios ni guiones |
 | `CONTACTO_CORREO` | Dirección que recibe las consultas preparadas en la aplicación de correo |
 | `INSTAGRAM_URL` | URL HTTPS del perfil oficial en `instagram.com` o `www.instagram.com` |
+| `FACEBOOK_URL` | URL HTTPS de la página oficial en `facebook.com` o `www.facebook.com` |
 
 Los valores vacíos o inválidos dejan los canales correspondientes sin habilitar. Reiniciá el servidor después de cambiarlos. Para producción, configurá las variables antes de compilar: los datos de contacto se incorporan al sitio generado y son públicos. `.env.local` queda fuera de Git.
 
@@ -97,6 +98,8 @@ npm run build
 ```
 
 `GITHUB_PAGES_EXPORT=1` activa `output: "export"`, las rutas con barra final y las imágenes sin optimización de servidor. `PAGES_BASE_PATH` indica la subruta de publicación; el workflow la obtiene de la configuración de Pages. El resultado es estático y se sirve desde `app/out`, sin servidor Node.js. `npm start` corresponde a la compilación normal, no a esta exportación.
+
+Para habilitar las redes oficiales en la demo, configurá `FACEBOOK_URL` e `INSTAGRAM_URL` como variables del repositorio en **Settings → Secrets and variables → Actions → Variables**. El workflow las toma en el siguiente despliegue.
 
 Para volver al modo normal en la misma terminal:
 

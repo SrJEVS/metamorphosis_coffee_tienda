@@ -4,12 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { sitio } from "@/data/sitio";
 
-export function Navegacion({ alNavegar }: { alNavegar?: () => void }) {
+export function Navegacion({ alNavegar, enlaces = sitio.navegacion }: {
+  alNavegar?: () => void;
+  enlaces?: readonly { titulo: string; ruta: string }[];
+}) {
   const rutaActual = usePathname().replace(/\/$/, "") || "/";
 
   return (
     <ul className="enlaces-nav">
-      {sitio.navegacion.map(({ titulo, ruta }) => {
+      {enlaces.map(({ titulo, ruta }) => {
         const activa = rutaActual === ruta;
         const seccion = ruta !== "/" && rutaActual.startsWith(`${ruta}/`);
         return (

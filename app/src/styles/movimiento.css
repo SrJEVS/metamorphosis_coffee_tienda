@@ -23,14 +23,6 @@
     .panel-lateral[open] { translate: 100% 0; opacity: .6; }
   }
 
-  .foto-producto :is(.empaque,.foto-merch) {
-    transition: scale 200ms var(--curva-salida-suave);
-  }
-
-  @media (hover: hover) {
-    a.foto-producto:hover :is(.empaque,.foto-merch) { scale: 1.02; }
-  }
-
   .opcion, .boton-icono {
     transition: background-color var(--duracion-control) var(--curva-salida-suave);
   }

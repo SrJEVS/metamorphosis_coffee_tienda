@@ -1,5 +1,4 @@
 import { rutaPublica } from "@/services/ruta-publica";
-import { SelloMovimiento } from "@/components/SelloMovimiento";
 import Image from "next/image";
 import { historia } from "@/data/historia";
 
@@ -11,7 +10,7 @@ export function Historia() {
         <Image src={rutaPublica(historia.finca)} width={631} height={623} alt="Finca de café en una ladera de montaña" sizes="(max-width: 767px) 100vw, 48vw" />
       </header>
       <section>
-        <h2>Historias de finca</h2>
+        <h2 data-revelar="historias">Historias de finca</h2>
         <div className="cuadricula-productos">
           {historia.capitulos.map(capitulo => (
             <article className="capitulo" key={capitulo.titulo}>
@@ -23,7 +22,7 @@ export function Historia() {
         <p className="texto-secundario">Imágenes de referencia. Las historias y fotografías de las fincas se incorporarán cuando estén autorizadas.</p>
       </section>
       <section>
-        <h2>De la cereza a la taza</h2>
+        <h2 data-revelar="proceso">De la cereza a la taza</h2>
         <ol className="proceso">
           {historia.proceso.map(etapa => (
             <li key={etapa.titulo}>
@@ -34,8 +33,8 @@ export function Historia() {
         </ol>
       </section>
       <section className="historia-sello">
-        <SelloMovimiento />
-        <div><h2>{historia.mariposa.titulo}</h2><p>{historia.mariposa.descripcion}</p></div>
+        <span className="imagen-sello" aria-hidden="true" />
+        <div><h2 data-revelar="mariposa">{historia.mariposa.titulo}</h2><p>{historia.mariposa.descripcion}</p></div>
       </section>
     </article>
   );

@@ -21,8 +21,13 @@ export function Contacto() {
         </section>
       </div>
       <section className="preguntas" aria-labelledby="preguntas-titulo">
-        <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
-        {contacto.preguntas.map(({ titulo, respuesta }, index) => <details key={titulo} open={index === 0}><summary>{titulo}</summary><p>{respuesta}</p></details>)}
+        <h2 id="preguntas-titulo" data-revelar="preguntas">Preguntas frecuentes</h2>
+        {contacto.preguntas.map(({ titulo, respuesta }, index) => (
+          <details key={titulo} name="preguntas-contacto" open={index === 0}>
+            <summary>{titulo}</summary>
+            <p id={index === 0 ? "envios" : undefined}>{respuesta}</p>
+          </details>
+        ))}
       </section>
     </div>
   );

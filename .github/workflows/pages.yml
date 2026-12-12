@@ -41,6 +41,8 @@ jobs:
           GITHUB_PAGES_EXPORT: '1'
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_TELEMETRY_DISABLED: '1'
+          FACEBOOK_URL: ${{ vars.FACEBOOK_URL }}
+          INSTAGRAM_URL: ${{ vars.INSTAGRAM_URL }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: app/out
