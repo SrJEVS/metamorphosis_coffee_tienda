@@ -10,7 +10,7 @@ El catálogo reúne cuatro cafés de muestra en las líneas Regular y Premium. C
 
 El carrito conserva las selecciones en este navegador. En **Tu pedido** se revisan las cantidades y el subtotal, se elige SINPE Móvil, transferencia o efectivo, y se prepara un mensaje para WhatsApp. La persona compradora debe enviarlo desde la conversación; el envío, el pago y las entregas recurrentes se coordinan manualmente. También se puede copiar el resumen.
 
-La interfaz tiene tema claro y oscuro y navegación para móvil. Los títulos de sección aparecen con un movimiento suave la primera vez que entran en pantalla y respetan la preferencia de movimiento reducido. El formulario de contacto prepara un correo con `mailto:` cuando existe un correo configurado; las reseñas nuevas se guardan como borradores en el navegador.
+La interfaz tiene tema claro y oscuro y navegación para móvil. Los bloques de contenido aparecen con un desvanecimiento suave la primera vez que entran en pantalla y respetan la preferencia de movimiento reducido. El formulario de contacto prepara un correo con `mailto:` cuando existe un correo configurado; las reseñas nuevas se guardan como borradores en el navegador.
 
 **Estado actual:** demostración de portafolio con datos e imágenes de muestra. No hay base de datos, cuentas de usuario, cobro en línea ni gestión automática de inventario o suscripciones. Las reseñas no se publican de forma centralizada. En la exportación de GitHub Pages, WhatsApp y correo están desactivados deliberadamente.
 
